@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesa App — Autoatendimento</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="brand">🍽 Mesa App</div>
+  <div class="mesa-badge">Mesa <span id="mesa-numero">1</span></div>
+</header>
+
+<!-- TOASTS -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- MODAL ADICIONAR ITEM -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="modal">
+    <p class="modal-titulo" id="modal-titulo">Adicionar ao Pedido</p>
+    <p class="modal-produto-nome" id="modal-produto-nome"></p>
+    <label class="modal-label" for="modal-observacao-input">Observação (opcional)</label>
+    <input
+      class="modal-input"
+      id="modal-observacao-input"
+      data-testid="modal-observacao-input"
+      type="text"
+      placeholder="Ex: sem cebola, ponto mal passado..."
+      maxlength="120"
+    />
+    <div class="modal-btns">
+      <button class="btn btn-outline" id="modal-cancelar-btn" data-testid="modal-cancelar-btn">Cancelar</button>
+      <button class="btn btn-primary" id="modal-confirmar-btn" data-testid="modal-confirmar-btn">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP GRID -->
+<div id="app">
+
+  <!-- CARDÁPIO -->
+  <section id="cardapio-section" aria-label="Cardápio">
+    <h1 class="section-title">Cardápio</h1>
+    <p class="section-subtitle">Escolha seus itens e adicione ao pedido</p>
+    <div id="cardapio-lista" data-testid="cardapio-lista">
+      <div class="loading"><span class="spinner"></span>Carregando cardápio...</div>
+    </div>
+  </section>
+
+  <!-- PAINEL DIREITO -->
+  <aside id="painel-direito" aria-label="Carrinho e ações">
+
+    <!-- STATUS DO PEDIDO (polling) -->
+    <div id="status-section" data-testid="status-section" aria-live="polite">
+      <div class="status-header">
+        <span class="status-titulo">Status do Pedido #<span id="status-pedido-id">—</span></span>
+        <span class="status-badge" id="status-badge" data-testid="status-badge">—</span>
+      </div>
+      <div class="status-track" id="status-track" data-testid="status-track">
+        <div class="track-step" data-step="CRIADO"      data-testid="track-step-criado"></div>
+        <div class="track-step" data-step="PREPARANDO"  data-testid="track-step-preparando"></div>
+        <div class="track-step" data-step="PRONTO"      data-testid="track-step-pronto"></div>
+        <div class="track-step" data-step="A CAMINHO"   data-testid="track-step-a-caminho"></div>
+        <div class="track-step" data-step="FINALIZADO"  data-testid="track-step-finalizado"></div>
+      </div>
+      <p class="status-mensagem" id="status-mensagem" data-testid="status-mensagem"></p>
+    </div>
+
+    <!-- CARRINHO -->
+    <div id="carrinho-section" aria-label="Carrinho">
+      <div class="carrinho-header">
+        <h2 class="carrinho-titulo">Carrinho</h2>
+        <span class="badge-count" id="carrinho-count" data-testid="carrinho-count">0</span>
+      </div>
+      <div id="carrinho-lista" data-testid="carrinho-lista">
+        <div id="carrinho-vazio" data-testid="carrinho-vazio">
+          <span class="icon">🛒</span>
+          Nenhum item adicionado ainda.
+        </div>
+      </div>
+    </div>
+
+    <!-- AÇÕES -->
+    <div id="acoes-section">
+      <div class="subtotal-row">
+        <span class="subtotal-label">Subtotal</span>
+        <span class="subtotal-valor" id="subtotal-valor" data-testid="subtotal-valor">R$ 0,00</span>
+      </div>
+
+      <!-- Suporte -->
+      <div class="btns-row">
+        <button class="btn btn-garcom" id="btn-garcom" data-testid="btn-garcom">
+          🔔 Chamar Garçom
+        </button>
+        <button class="btn btn-gerente" id="btn-gerente" data-testid="btn-gerente">
+          👔 Chamar Gerente
+        </button>
+      </div>
+
+      <!-- Enviar Pedido -->
+      <div class="btns-row">
+        <button class="btn btn-outline" id="btn-limpar" data-testid="btn-limpar">🗑 Limpar</button>
+        <button class="btn btn-primary" id="btn-enviar" data-testid="btn-enviar" disabled>
+          Enviar Pedido
+        </button>
+      </div>
+
+      <!-- Pagar -->
+      <button class="btn btn-pagar" id="btn-pagar" data-testid="btn-pagar" disabled>
+        💳 Solicitar Pagamento
+      </button>
+    </div>
+
+  </aside>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
